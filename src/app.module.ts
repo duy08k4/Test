@@ -5,8 +5,8 @@ import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigService } from '@nestjs/config';
 
-import databaseConfig from "./config/data-source"
-import supabaseConfig from "./config/supabase.conf"
+import databaseConfig from './config/database.config';
+import supabaseConfig from './config/supabase.conf';
 
 // Entities
 import { Test } from './entities/Test';
@@ -16,27 +16,23 @@ import { Test } from './entities/Test';
     ConfigModule.forRoot({
       isGlobal: true,
       load: [databaseConfig, supabaseConfig],
-      envFilePath: '.env'
+      envFilePath: '.env',
     }),
 
     TypeOrmModule.forRootAsync({
       useFactory: (configService: ConfigService) => {
-        const ddbConfig = configService.get("database")
+        const ddbConfig = configService.get('database');
         return {
           ...ddbConfig,
-          entities: [
-            Test
-          ]
-        }
+          entities: [Test],
+        };
       },
-      inject: [ConfigService]
+      inject: [ConfigService],
     }),
 
-    TypeOrmModule.forFeature([
-      Test
-    ])
+    TypeOrmModule.forFeature([Test]),
   ],
   controllers: [AppController],
   providers: [AppService],
 })
-export class AppModule { }
+export class AppModule {}
