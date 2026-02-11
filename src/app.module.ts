@@ -5,7 +5,7 @@ import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigService } from '@nestjs/config';
 
-import databaseConfig from './config/database.config';
+import databaseConfig from './config/data-source';
 import supabaseConfig from './config/supabase.conf';
 
 // Entities
